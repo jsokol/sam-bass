@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The masthead revolver, redrawn for 16 pixels: short barrel, heavier lines. -->
+  <rect width="64" height="64" rx="12" fill="#221a15"/>
+  <g transform="translate(33.5 32) rotate(-20) scale(.39) translate(-86 -61)">
+    <g fill="#c9a24a">
+      <path d="M90 24h62a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-20v6H90z"/>
+      <path d="M143 25l2-8h8l1 8z"/>
+      <path d="M36 25l20-5h38v45H52q-8 0-12-8z"/>
+      <path d="M42 28 31 11q-3-4-8-1l-4 4 14 18z"/>
+      <path d="M38 50q-12 20-20 46-3 12 7 15l13 1q10-1 11-12 1-20 9-38z"/>
+    </g>
+    <path d="M57 64q1 20 17 20 15 0 17-21" fill="none" stroke="#c9a24a" stroke-width="7"/>
+    <path d="M62 35h28M62 49h28" stroke="#221a15" stroke-width="5"/>
+  </g>
+</svg>

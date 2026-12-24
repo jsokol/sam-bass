@@ -1,0 +1,339 @@
+/* The Lost Gold of Sam Bass, after dark.
+   A saddle-leather night: dark oiled wood and leather, lamplit parchment
+   type, cartridge-brass for locks and rules, and dried-blood red for the
+   stamp. Headings are Clarendon, the face 1870s Texas printers used for
+   notices and reward bills. Dale's journal leaves stay pale, like pages laid
+   on a table under a lamp, and are written in a copperplate hand. */
+
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("fonts/PinyonScript-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --night: #15100d;        /* behind the page */
+  --leather: #221a15;      /* the page */
+  --leather-hi: #2d221b;
+  --parchment: #e9dfc8;    /* body text */
+  --parchment-dim: #b9ab90;
+  --brass: #c9a24a;        /* locks, rules, accents */
+  --brass-dim: #8c7135;
+  --blood: #8e2b1f;        /* the stamp */
+  --blood-lit: #e08a6c;    /* red that reads on dark */
+  --leaf: #efe6d2;         /* journal paper */
+  --leaf-ink: #2b2118;
+  --leaf-rule: rgba(92, 72, 48, 0.22);
+  --leaf-margin: #b9786a;
+  --wood: "Superclarendon", "Clarendon", "Clarendon BT", Rockwell, "Roboto Slab", Georgia, serif;
+  --book: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  /* A 19th-century copperplate hand: Pinyon Script, served from fonts/
+     (SIL Open Font License, see fonts/PinyonScript-OFL.txt). */
+  --hand: "Pinyon Script", "Snell Roundhand", "Apple Chancery", "Palatino Linotype", Palatino, Georgia, serif;
+  --line: 1.7rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background:
+    radial-gradient(ellipse at 50% 0%, #2a1f18 0%, var(--night) 60%) fixed,
+    var(--night);
+}
+
+body {
+  margin: 0;
+  color: var(--parchment);
+  font: 1.0625rem/var(--line) var(--book);
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: var(--brass); color: var(--night); }
+
+.page {
+  max-width: 42rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2.25rem 1.75rem 3rem;
+  background: linear-gradient(180deg, var(--leather-hi), var(--leather) 18rem);
+  border-left: 1px solid #3a2d23;
+  border-right: 1px solid #3a2d23;
+  box-shadow: 0 0 4rem rgba(0, 0, 0, 0.6);
+}
+
+a { color: var(--brass); text-underline-offset: 3px; }
+a:hover { color: var(--parchment); }
+
+/* Masthead: set like an 1878 notice, beside the three lines of a fix. */
+header.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 3px solid var(--brass);
+  box-shadow: 0 4px 0 -2px var(--leather), 0 5px 0 -2px var(--brass);
+}
+
+.masthead h1 {
+  font: 900 clamp(2.6rem, 9.5vw, 4.2rem)/0.95 var(--wood);
+  letter-spacing: -0.015em;
+  color: var(--parchment);
+  text-shadow: 0 2px 0 #000;
+  margin: 0;
+}
+
+.masthead p { margin: 0.7rem 0 0; color: var(--parchment-dim); font-style: italic; max-width: 26rem; }
+
+.masthead .emblem { width: clamp(8rem, 26vw, 12rem); height: auto; color: var(--brass); transform: rotate(-12deg); align-self: center; filter: drop-shadow(0 3px 0 #000); }
+
+/* Entries */
+.entry {
+  position: relative;
+  margin: 0 0 2.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--brass-dim);
+}
+
+#entries > :first-child { border-top: 0; padding-top: 0; }
+
+.entry h2, .chapter h2 {
+  font: 700 1.6rem/1.2 var(--wood);
+  color: var(--brass);
+  margin: 0.5rem 0 0.8rem;
+}
+
+.entry h3 { font: 700 1.15rem/1.3 var(--wood); color: var(--brass); margin: 1.25rem 0 0.25rem; }
+
+.entry p { margin: 0 0 1rem; }
+
+.entry ol, .entry ul { padding-left: 1.4rem; margin: 0 0 1rem; }
+.entry li { margin-bottom: 0.35rem; }
+.entry li::marker { color: var(--brass); }
+
+.entry strong { color: #f6ecd6; }
+
+/* A locked entry: a strongbox. */
+.entry.locked {
+  padding: 1rem 1.1rem 0.7rem;
+  border: 1px solid var(--brass-dim);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 0 0 4px var(--leather), inset 0 0 0 5px rgba(201, 162, 74, 0.35);
+}
+
+.lock-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 700 1.15rem/1.3 var(--wood);
+  color: var(--brass);
+  margin: 0 0 0.6rem;
+}
+
+.lock-prompt { margin: 0.4rem 0 0.9rem; line-height: 1.5; }
+.lock-label svg { width: 1rem; height: 1.2rem; flex: none; }
+
+/* A finished chapter, folded down to its title line. */
+.chapter { border-top: 1px solid var(--brass-dim); margin: 0; }
+.chapter > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.chapter > summary::-webkit-details-marker { display: none; }
+.chapter > summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.15rem;
+  border: solid var(--brass);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 150ms;
+}
+.chapter[open] > summary::before { transform: rotate(45deg); }
+.chapter > summary h2 { flex: 1; margin: 0; font-size: 1.2rem; }
+.chapter > summary:hover h2 { color: var(--parchment); }
+.chapter > summary .stamp { position: static; flex: none; font-size: 0.8rem; }
+.chapter > summary + .entry { border-top: 0; padding-top: 0; }
+.chapter + .entry { margin-top: 1rem; }
+
+/* An accepted answer: shown where the question was, no longer editable. */
+.locked-answer {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.4rem 0 1.25rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--brass-dim);
+  color: var(--parchment-dim);
+  font-size: 0.9rem;
+}
+.verdict { margin: 0 0 2rem; }
+.locked-answer svg { width: 0.75rem; height: 0.9rem; flex: none; color: var(--brass-dim); }
+.entry .locked-answer strong { font-size: 1.15rem; color: var(--parchment); overflow-wrap: anywhere; }
+
+form.answer { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: end; }
+
+form.answer label { flex: 1 1 14rem; display: flex; flex-direction: column; font-size: 0.9rem; color: var(--parchment-dim); }
+
+input, textarea {
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--parchment);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--brass);
+  padding: 0.3rem 0.1rem;
+  border-radius: 0;
+  caret-color: var(--brass);
+}
+
+textarea { width: 100%; font-size: 0.95rem; border: 1px solid var(--brass-dim); background: rgba(0, 0, 0, 0.3); padding: 0.5rem; }
+
+button {
+  font: 700 1rem/1 var(--wood);
+  color: var(--night);
+  background: var(--brass);
+  border: 0;
+  padding: 0.75rem 1.15rem;
+  cursor: pointer;
+}
+
+button:hover { background: var(--parchment); }
+
+button.quiet { background: transparent; color: var(--parchment-dim); padding: 0.4rem 0; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+button.quiet:hover { color: var(--brass); background: transparent; }
+
+button:disabled { opacity: 0.6; cursor: progress; }
+
+:focus-visible { outline: 2px solid var(--parchment); outline-offset: 3px; }
+
+.feedback { flex-basis: 100%; min-height: 1.4rem; margin: 0.25rem 0 0; color: var(--blood-lit); font-style: italic; }
+
+.hints { margin-top: 0.4rem; color: var(--parchment-dim); }
+.hints ol { margin: 0.25rem 0 0.5rem; padding-left: 1.5rem; }
+.hints li { margin-bottom: 0.3rem; }
+.hint-wait, .waiting { color: var(--parchment-dim); font-style: italic; }
+
+/* Dale's journal: a pale leaf laid on the dark table, in a period hand. */
+.journal {
+  margin: 0.4rem 0 1.5rem;
+  padding: 1.1rem 1.25rem 0.3rem 2.7rem;
+  color: var(--leaf-ink);
+  font: 1.45rem/2rem var(--hand);
+  background:
+    linear-gradient(90deg, transparent 1.8rem, var(--leaf-margin) 1.8rem, var(--leaf-margin) calc(1.8rem + 1.5px), transparent calc(1.8rem + 1.5px)),
+    repeating-linear-gradient(transparent 0, transparent calc(2rem - 1px), var(--leaf-rule) calc(2rem - 1px), var(--leaf-rule) 2rem),
+    radial-gradient(ellipse at 30% 20%, #f6efdf 0%, var(--leaf) 55%, #e2d5b8 100%);
+  background-position: 0 0, 0 0.95rem, 0 0;
+  box-shadow: 0 1.2rem 2rem -1rem rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  transform: rotate(-0.4deg);
+}
+
+.entry .journal p { margin: 0 0 2rem; }
+.entry .journal strong { color: inherit; font-weight: 700; }
+.entry .journal-date { color: #5a4630; font-size: 1.3rem; }
+
+/* Sam's words, as Frank wrote them down. */
+.journal blockquote.sam {
+  margin: 0 0 2rem;
+  padding: 0 0 0 2rem;
+}
+
+figure.sketch {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--brass-dim);
+  color: var(--parchment-dim);
+  font-size: 0.95rem;
+}
+
+figure.sketch figcaption { font: 1.25rem/1.4 var(--hand); color: var(--brass); margin-bottom: 0.35rem; }
+figure.sketch ul { margin: 0; padding-left: 1.2rem; }
+
+/* Dale's drawn sketches: a loose sheet of pencil work laid on the page. */
+figure.sketch.drawn {
+  position: relative;
+  margin: 0.5rem 0.4rem 1.75rem;
+  padding: 0.6rem 0.6rem 0.5rem;
+  border: 0;
+  background: radial-gradient(ellipse at 40% 30%, #f3ecdc 0%, #e8dec6 100%);
+  box-shadow: 0 0.8rem 1.4rem -0.8rem rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transform: rotate(0.5deg);
+}
+figure.sketch.drawn svg { display: block; width: 100%; height: auto; }
+figure.sketch.drawn .tape {
+  position: absolute; top: -0.7rem; left: 42%; width: 5.5rem; height: 1.4rem;
+  background: rgba(236, 228, 190, 0.6); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transform: rotate(-3deg);
+}
+
+/* The one loud moment: a rubber stamp on a settled entry. */
+.stamp {
+  position: absolute;
+  top: 0.8rem;
+  right: 0;
+  padding: 0.1rem 0.55rem;
+  border: 3px double var(--blood-lit);
+  color: var(--blood-lit);
+  font: 900 1.05rem/1.25 var(--wood);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.stamp.fresh { animation: thump 420ms cubic-bezier(.2, 1.6, .4, 1) both; }
+
+@keyframes thump {
+  from { transform: rotate(-7deg) scale(2.2); opacity: 0; }
+  to { transform: rotate(-7deg) scale(1); opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp.fresh { animation: none; }
+  .chapter > summary::before { transition: none; }
+  .journal { transform: none; }
+}
+
+.entry.has-stamp h2 { padding-right: 8.25rem; }
+
+footer.ledger-foot {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 3px double var(--brass);
+  font-size: 0.95rem;
+}
+
+footer .row { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: center; }
+
+.code-box { margin-top: 0.75rem; }
+
+.code-out { word-break: break-all; font-size: 0.85rem; background: rgba(0, 0, 0, 0.35); padding: 0.4rem; margin: 0.5rem 0; border: 1px solid var(--brass-dim); }
+
+.status { padding: 2rem 0; font-style: italic; color: var(--parchment-dim); }
+
+@media (max-width: 32rem) {
+  .page { padding: 1.5rem 1rem 2rem; border: 0; }
+  header.masthead { grid-template-columns: 1fr; }
+  .masthead .emblem { display: none; }
+  .journal { padding-left: 2.2rem; padding-right: 0.9rem; font-size: 1.3rem; background-position: -0.4rem 0, 0 0.95rem, 0 0; }
+}
+
+@media print {
+  html, .page { background: #fff; color: #000; box-shadow: none; }
+  .entry h2, .chapter h2, .masthead h1 { color: #000; text-shadow: none; }
+  form.answer, .hints button, footer { display: none; }
+}
+
+.entry .journal .signature { text-align: right; padding-right: 1rem; }
