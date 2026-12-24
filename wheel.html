@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Test site: take this line out when the hunt is announced. -->
+<meta name="robots" content="noindex">
+<title>Dale's wheel · The Lost Gold of Sam Bass</title>
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=18">
+<script type="module" src="wheel.js"></script>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <h1>Dale's wheel</h1>
+    <p>The same wheel as in field book I, already cut out and put together.</p>
+  </header>
+
+  <section aria-label="The wheel">
+    <div id="wheel" class="wheel"><p class="status">The wheel needs JavaScript. You can also print and cut out the one in field book I.</p></div>
+    <div class="wheel-turn">
+      <button id="back" type="button">Back</button>
+      <p id="setting" aria-live="polite"></p>
+      <button id="forward" type="button">Forward</button>
+    </div>
+    <p id="pairs" class="unseen"></p>
+  </section>
+
+  <section class="entry">
+    <h2>How to use it</h2>
+    <ol>
+      <li>Drag the inner ring, or use the buttons, until its A sits on the date you want.</li>
+      <li>Find the first letter of the coded line on the outer ring. Write down the letter just inside it.</li>
+      <li>Do the same for every letter. If the words come out as nonsense, it's the wrong date.</li>
+    </ol>
+    <p>The coded line is on the flyleaf of <a href="kit/dale-book-1.pdf" target="_blank" rel="noopener">Dale's field book I</a> (PDF). The date is up to you and <a href="kit/frank-letter.pdf" target="_blank" rel="noopener">Frank's letter</a> (PDF).</p>
+  </section>
+
+  <p><a href="index.html">Back to the hunt</a></p>
+</main>
+</body>
+</html>
